@@ -1,31 +1,16 @@
-{% extends "admin_dash.html" %}
-{% block title %} Subject Management {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}New quiz{% endblock %}
 {% block content %}
-    <div id = 'main'>
-        <div id="canvas">
-            <div id="new-quiz-form-body">
-                <h3 style = "color: orangered; text-align: center; margin-top: 5px; margin-bottom: 10px;">New Quiz</h3>
-                <h1>Create New Quiz for Subject: {{ subject.name }}</h1>
-                    <form method="POST">
-                        <label for="title">Quiz Title:</label>
-                        <input type="text" id="title" name="title" required>
-                        <br><br>
-                        <label for="date_of_quiz">Date of Quiz:</label>
-                        <input type="date" id="date_of_quiz" name="date_of_quiz" required>
-                        <br><br>
-                        <label for="time_duration">Time Duration (hh:mm):</label>
-                        <input type="text" id="time_duration" name="time_duration" required>
-                        <br><br>
-                        <label for="remarks">Remarks:</label>
-                        <textarea id="remarks" name="remarks"></textarea>
-                        <br><br>
-                        <button type="submit">Create Quiz</button>
-                    </form>
-                    <a href="/quiz_management">Back to Quiz Management</a>
-                
-                </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="narrow">
+    <h1>New quiz</h1>
+    <div class="card"><div class="card-body">
+        <form method="POST">
+            {{ ui.csrf() }}
+            {{ ui.quiz_fields() }}
+            <button type="submit" class="btn btn-primary">Create quiz</button>
+            <a href="/quiz_management" class="btn btn-link">Cancel</a>
+        </form>
+    </div></div>
+</div>
 {% endblock %}

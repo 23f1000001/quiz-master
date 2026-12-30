@@ -1,85 +1,24 @@
-{% extends "user_dash.html" %}
-{% block title %} Performance Details {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}My attempts{% endblock %}
 {% block content %}
-<h2 class="mb-4">Performance Details for {{ quiz.title }}</h2>
-
-
-<div class="card mb-4">
-    <div class="card-body">
-        <p><strong>Title:</strong> {{ quiz.title }}</p>
-        <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
-        <p><strong>Time Duration:</strong> {{ quiz.time_duration }} minutes</p>
-        <p><strong>Remarks:</strong> {{ quiz.remarks or "None" }}</p>
-    </div>
-</div>
-
-
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Your Attempts</h5>
-        {% if scores %}
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Attempt Date</th>
-                    <th>Score</th>
-                    <th>Details</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for score in scores %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ score.time_stamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
-                    <td>{{ score.total_score }} / {{ quiz.questions|length }}</td>
-                    <td>
-                        <a href="/attempt_details/{{ score.id }}" class="btn btn-info btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#attempt-{{ loop.index }}" aria-expanded="false" aria-controls="attempt-{{ loop.index }}">
-                            View Details
-                        </a>
-                    </td>
-                </tr>
-                <tr class="collapse" id="attempt-{{ loop.index }}">
-                    <td colspan="4">
-                        <h6>Question Details:</h6>
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Question</th>
-                                    <th>Your Answer</th>
-                                    <th>Correct Answer</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for question in quiz.questions %}
-                                <tr>
-                                    <td>{{ loop.index }}</td>
-                                    <td>{{ question.question_statement }}</td>
-                                    <td>{{ question.user_answer or "Not Answered" }}</td>
-                                    <td>{{ question.correct_option }}</td>
-                                    <td>
-                                        {% if question.user_answer == question.correct_option %}
-                                        <span class="badge bg-success">Correct</span>
-                                        {% else %}
-                                        <span class="badge bg-danger">Incorrect</span>
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        {% else %}
-        <p>No attempts found for this quiz.</p>
-        {% endif %}
-    </div>
-</div>
-
-<a href="/upcoming_quizzes" class="btn btn-secondary mt-3">Back to Quizzes</a>
+<h1>My attempts at {{ quiz.title }}</h1>
+<div class="card mb-3"><div class="card-body">
+{% if scores %}
+<table class="table">
+    <thead><tr><th>Attempt</th><th>Submitted</th><th>Score</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for score in scores %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ score.time_stamp.strftime("%d %b %Y, %H:%M") }}</td>
+        <td>{{ score.total_score }} / {{ quiz.questions|length }}</td>
+        <td><a href="/attempt_details/{{ score.id }}" class="btn btn-outline-primary btn-sm">Review answers</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}<p>No attempts yet.</p>{% endif %}
+</div></div>
+<a href="/upcoming_quizzes">Back to quizzes</a>
 {% endblock %}

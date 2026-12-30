@@ -1,53 +1,27 @@
-{% extends "admin_dash.html" %}
-{% block title %} Scores for Quiz: {{ quiz.title }} {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Scores{% endblock %}
 {% block content %}
-<h2 class="mb-4">Scores for Quiz: {{ quiz.title }}</h2>
-
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">Quiz Details</h5>
-        <p><strong>Title:</strong> {{ quiz.title }}</p>
-        <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
-        <p><strong>Time Duration:</strong> {{ quiz.time_duration }} minutes</p>
-        <p><strong>Remarks:</strong> {{ quiz.remarks or "None" }}</p>
-    </div>
-</div>
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Scores</h5>
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>User</th>
-                    <th>Full Name</th>
-                    <th>Score</th>
-                    <th>Time Submitted</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for score in scores %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ score.user.username }}</td>
-                    <td>{{ score.user.full_name }}</td>
-                    <td>{{ score.total_score }} / {{ quiz.questions|length }}</td>
-                    <td>{{ score.time_stamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
-                    <td>
-                        <a href="/view_score/{{ score.id }}" class="btn btn-info btn-sm">View</a>
-                        <a href="/edit_score/{{ score.id }}" class="btn btn-warning btn-sm">Edit</a>
-                        <form method="POST" action="/delete_score/{{ score.id }}" style="display:inline;">
-                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<a href="/score_management" class="btn btn-secondary mt-3">Back to Score Management</a>
+<h1>Scores for {{ quiz.title }}</h1>
+<div class="card mb-3"><div class="card-body">
+<table class="table">
+    <thead><tr><th>Student</th><th>Email</th><th>Score</th><th>Submitted</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for score in quiz.scores %}
+    <tr>
+        <td>{{ score.user.full_name }}</td>
+        <td>{{ score.user.username }}</td>
+        <td>{{ score.total_score }} / {{ quiz.questions|length }}</td>
+        <td>{{ score.time_stamp.strftime("%d %b %Y, %H:%M") }}</td>
+        <td>
+            <a href="/edit_score/{{ score.id }}" class="btn btn-outline-primary btn-sm">Edit</a>
+            {{ ui.delete_button("/delete_score/%d"|format(score.id), "Delete this attempt?") }}
+        </td>
+    </tr>
+    {% else %}<tr><td colspan="5">No attempts yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div></div>
+<a href="/score_management">Back to all scores</a>
 {% endblock %}

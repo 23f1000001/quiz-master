@@ -1,29 +1,20 @@
 {% extends "base.html" %}
-{% block title %} Register {% endblock %}
+{% import "macros.html" as ui with context %}
+{% block title %}Register{% endblock %}
 {% block content %}
-<h2 class="mb-4">Register</h2>
-<form method="POST" action="/register">
-    <div class="mb-3">
-        <label for="username" class="form-label">Username(Email)</label>
-        <input type="text" class="form-control" id="username" name="username" required>
-    </div>
-    <div class="mb-3">
-        <label for="password" class="form-label">Password</label>
-        <input type="password" class="form-control" id="password" name="password" required>
-    </div>
-    <div class="mb-3">
-        <label for="full_name" class="form-label">Full Name</label>
-        <input type="text" class="form-control" id="full_name" name="full_name" required>
-    </div>
-    <div class="mb-3">
-        <label for="qualification" class="form-label">Qualification</label>
-        <input type="text" class="form-control" id="qualification" name="qualification" required>
-    </div>
-    <div class="mb-3">
-        <label for="dob" class="form-label">Date of Birth</label>
-        <input type="date" class="form-control" id="dob" name="dob" required>
-    </div>
-    <button type="submit" class="btn btn-primary">Register</button>
-</form>
-<p class="mt-3">Already have an account? <a href="/login">Login here</a>.</p>
+<div class="narrow">
+    <h1>Create an account</h1>
+    <div class="card"><div class="card-body">
+        <form method="POST" action="/register">
+            {{ ui.csrf() }}
+            {{ ui.field("username", "Email", type="email") }}
+            {{ ui.field("password", "Password (at least 8 characters)", type="password", extra='minlength="8"') }}
+            {{ ui.field("full_name", "Full name") }}
+            {{ ui.field("qualification", "Qualification") }}
+            {{ ui.field("dob", "Date of birth", type="date") }}
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+    </div></div>
+    <p class="mt-3">Already registered? <a href="/login">Log in here</a>.</p>
+</div>
 {% endblock %}

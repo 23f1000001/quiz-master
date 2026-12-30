@@ -1,49 +1,25 @@
-{% extends "user_dash.html" %}
-{% block title %} Attempt Details {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Results{% endblock %}
 {% block content %}
-<h2 class="mb-4">Attempt Details for {{ quiz.title }}</h2>
-
-
-<div class="card mb-4">
-    <div class="card-body">
-        <p><strong>Attempt Date:</strong> {{ score.time_stamp.strftime('%Y-%m-%d %H:%M:%S') }}</p>
-        <p><strong>Score:</strong> {{ score.total_score }} / {{ quiz.questions|length }}</p>
-    </div>
+<div class="quiz-bar">
+    <div><h1>{{ score.quiz.title }}</h1><span class="text-muted">Submitted {{ score.time_stamp.strftime("%d %b %Y, %H:%M") }}</span></div>
+    <div class="stat">{{ score.total_score }} / {{ score.quiz.questions|length }}</div>
 </div>
-
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Question Details</h5>
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Question</th>
-                    <th>Your Answer</th>
-                    <th>Correct Answer</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for question in questions %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ question.question_statement }}</td>
-                    <td>{{ user_answers[question.id].user_answer or "Not Answered" }}</td>
-                    <td>{{ user_answers[question.id].correct_answer }}</td>
-                    <td>
-                        {% if user_answers[question.id].user_answer == user_answers[question.id].correct_answer %}
-                        <span class="badge bg-success">Correct</span>
-                        {% else %}
-                        <span class="badge bg-danger">Incorrect</span>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+{% for item in score.answers %}
+{% set question = item.question %}
+{% set right = item.answer == question.correct_option %}
+<div class="card mb-3"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+        <strong>{{ loop.index }}. {{ question.question_statement }}</strong>
+        <span class="badge {{ 'bg-success' if right else 'bg-danger' }}">{{ "Correct" if right else ("Incorrect" if item.answer else "Skipped") }}</span>
     </div>
-</div>
-
-<a href="/performance_details/{{ quiz.id }}" class="btn btn-secondary mt-3">Back to Performance</a>
+    <ul class="review">
+        {% for option in question.options %}
+        <li class="{{ 'correct' if loop.index == question.correct_option else ('wrong' if loop.index == item.answer) }}">{{ option }}{% if loop.index == item.answer %} <span>Your answer</span>{% endif %}{% if loop.index == question.correct_option %} <span>Correct answer</span>{% endif %}</li>
+        {% endfor %}
+    </ul>
+</div></div>
+{% endfor %}
+<a href="/performance_details/{{ score.quiz_id }}">All my attempts at this quiz</a>
 {% endblock %}

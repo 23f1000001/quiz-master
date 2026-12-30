@@ -1,34 +1,26 @@
-{% extends "admin_dash.html" %}
-{% block title %} User Management {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Users{% endblock %}
 {% block content %}
-<h2>User Management</h2>
+<h1>Users</h1>
+<div class="card"><div class="card-body">
 <table class="table">
-    <thead>
-        <tr>
-            <th>Username</th>
-            <th>Full Name</th>
-            <th>Qualification</th>
-            <th>Date of Birth</th>
-            <th>Type</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+    <thead><tr><th>Email</th><th>Full name</th><th>Qualification</th><th>Date of birth</th><th>Type</th><th>Actions</th></tr></thead>
     <tbody>
-        {% for user in users %}
-        <tr>
-            <td>{{ user.username }}</td>
-            <td>{{ user.full_name }}</td>
-            <td>{{ user.qualification }}</td>
-            <td>{{ user.dob }}</td>
-            <td>{{ user.type }}</td>
-            <td>
-                <a href="/edit_user/{{ user.id }}" class="btn btn-primary btn-sm">Edit</a>
-                <form method="POST" action="/delete_user/{{ user.id }}" style="display:inline;">
-                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                </form>
-            </td>
-        </tr>
-        {% endfor %}
+    {% for user in users %}
+    <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ user.full_name }}</td>
+        <td>{{ user.qualification }}</td>
+        <td>{{ user.dob }}</td>
+        <td>{{ "Admin" if user.is_admin else "Student" }}</td>
+        <td>
+            <a href="/edit_user/{{ user.id }}" class="btn btn-outline-primary btn-sm">Edit</a>
+            {% if user.id != current_user.id %}{{ ui.delete_button("/delete_user/%d"|format(user.id), "Delete this user and all their attempts?") }}{% endif %}
+        </td>
+    </tr>
+    {% endfor %}
     </tbody>
 </table>
+</div></div>
 {% endblock %}

@@ -1,38 +1,25 @@
-{% extends "user_dash.html" %}
-{% block title %} User Scores {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}My scores{% endblock %}
 {% block content %}
-<h2 class="mb-4">Your Quiz Scores</h2>
-
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Quiz Scores Overview</h5>
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Quiz Title</th>
-                    <th>Date</th>
-                    <th>Total Attempts</th>
-                    <th>Best Score</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for quiz_id, data in quiz_scores.items() %}
-                <tr>
-                    <td>{{ loop.index }}</td>
-                    <td>{{ data.quiz.title }}</td>
-                    <td>{{ data.quiz.date_of_quiz }}</td>
-                    <td>{{ data.attempts|length }}</td>
-                    <td>{{ data.attempts|map(attribute='total_score')|max }}</td>
-                    <td>
-                        <a href="/view_quiz_details/{{ data.quiz.id }}" class="btn btn-info btn-sm">View Details</a>
-                        <a href="/performance_details/{{ data.quiz.id }}" class="btn btn-secondary btn-sm">View Attempts</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
+<h1>My scores</h1>
+<div class="card"><div class="card-body">
+{% if results %}
+<table class="table">
+    <thead><tr><th>Quiz</th><th>Date</th><th>Attempts</th><th class="w-25">Best score</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for result in results %}
+    <tr>
+        <td>{{ result.quiz.title }}</td>
+        <td>{{ result.quiz.date_of_quiz }}</td>
+        <td>{{ result.attempts|length }}</td>
+        <td>{{ result.best }} / {{ result.quiz.questions|length }} ({{ result.percent }}%)
+            <div class="meter"><div style="width: {{ result.percent }}%"></div></div></td>
+        <td><a href="/performance_details/{{ result.quiz.id }}" class="btn btn-outline-primary btn-sm">View attempts</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}<p>You haven't attempted a quiz yet. <a href="/upcoming_quizzes">Pick one</a>.</p>{% endif %}
+</div></div>
 {% endblock %}

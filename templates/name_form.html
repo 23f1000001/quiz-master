@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+{# Shared by subjects and chapters, which both have a name and a description. #}
+<div class="narrow">
+    <h1>{{ heading }}</h1>
+    <div class="card"><div class="card-body">
+        <form method="POST">
+            {{ ui.csrf() }}
+            {{ ui.field("name", "Name", item.name if item else "") }}
+            {{ ui.textarea("description", "Description", item.description if item else "") }}
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="/subject_management" class="btn btn-link">Cancel</a>
+        </form>
+    </div></div>
+</div>
+{% endblock %}

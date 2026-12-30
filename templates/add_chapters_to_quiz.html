@@ -1,15 +1,27 @@
-{% extends "admin_dash.html" %}
-{% block title %} Admin Dashboard {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Choose chapters{% endblock %}
 {% block content %}
-    <h1>Add Chapters to Quiz: {{ quiz.title }}</h1>
-    <form method="POST">
-        {% for chapter in chapters %}
-        <input type="checkbox" id="chapter_{{ chapter.id }}" name="chapters" value="{{ chapter.id }}"
-            {% if chapter in chapters %}checked{% endif %}>
-        <label for="chapter_{{ chapter.id }}">{{ chapter.name }}</label>
-        <br>
-        {% endfor %}
-        <button type="submit">Save</button>
-    </form>
-    <a href="/quiz_management">Back to Quiz Management</a>
-    {% endblock %}
+<div class="narrow">
+    <h1>Chapters in {{ quiz.title }}</h1>
+    <div class="card"><div class="card-body">
+        <form method="POST">
+            {{ ui.csrf() }}
+            {% for subject in subjects if subject.chapters %}
+            <fieldset class="mb-3">
+                <legend>{{ subject.name }}</legend>
+                {% for chapter in subject.chapters %}
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="chapter_{{ chapter.id }}" name="chapters" value="{{ chapter.id }}" {{ "checked" if chapter in quiz.chapters }}>
+                    <label class="form-check-label" for="chapter_{{ chapter.id }}">{{ chapter.name }}</label>
+                </div>
+                {% endfor %}
+            </fieldset>
+            {% else %}<p>Add a subject with chapters first.</p>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="/edit_quiz/{{ quiz.id }}" class="btn btn-link">Cancel</a>
+        </form>
+    </div></div>
+</div>
+{% endblock %}

@@ -1,32 +1,17 @@
 {% extends "base.html" %}
-{% block title %} User Dashboard {% endblock %}
-{% block navbar %}
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/user_dash">Dashboard</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/upcoming_quizzes">Upcoming Quizzes</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/user_scores">My Scores</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/user_summary">Summary</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/logout">Logout</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-{% endblock %}
-
+{% import "macros.html" as ui with context %}
+{% block title %}Dashboard{% endblock %}
 {% block content %}
-<h2 class="mb-4" style="color: red">Welcome, {{ user_id }}</h2>
-<p>Select an option from the navbar to get started.</p>
+<h1>Welcome, {{ current_user.full_name }}</h1>
+{{ ui.stat_cards(stats) }}
+<div class="card"><div class="card-body">
+    <h2>Today's quizzes</h2>
+    {% for quiz in todays %}
+    <div class="question d-flex justify-content-between align-items-center">
+        <div><strong>{{ quiz.title }}</strong><br><span class="text-muted">{{ quiz.questions|length }} questions, {{ quiz.time_duration }} minutes</span></div>
+        <a href="/attempt_quiz/{{ quiz.id }}" class="btn btn-primary">Start</a>
+    </div>
+    {% else %}<p>Nothing is scheduled today. <a href="/upcoming_quizzes">See all quizzes</a>.</p>
+    {% endfor %}
+</div></div>
 {% endblock %}

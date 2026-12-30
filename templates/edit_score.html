@@ -1,13 +1,17 @@
-{% extends "admin_dash.html" %}
-{% block title %} Edit Score {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Edit score{% endblock %}
 {% block content %}
-<h2 class="mb-4">Edit Score</h2>
-<form method="POST" action="/edit_score/{{ score.id }}">
-    <div class="mb-3">
-        <label for="total_score" class="form-label">Total Score</label>
-        <input type="number" class="form-control" id="total_score" name="total_score" value="{{ score.total_score }}" required>
-    </div>
-    <button type="submit" class="btn btn-success">Save Changes</button>
-</form>
-<a href="/quiz_scores/{{ score.quiz_id }}" class="btn btn-secondary mt-3">Back to Scores</a>
+<div class="narrow">
+    <h1>Edit score</h1>
+    <p>{{ score.user.full_name }}, {{ score.quiz.title }}</p>
+    <div class="card"><div class="card-body">
+        <form method="POST">
+            {{ ui.csrf() }}
+            {{ ui.field("total_score", "Score out of %d"|format(score.quiz.questions|length), score.total_score, "number", extra='min="0" max="%d"'|format(score.quiz.questions|length)) }}
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a href="/quiz_scores/{{ score.quiz_id }}" class="btn btn-link">Cancel</a>
+        </form>
+    </div></div>
+</div>
 {% endblock %}

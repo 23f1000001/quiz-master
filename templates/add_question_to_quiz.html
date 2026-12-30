@@ -1,57 +1,23 @@
-{% extends "admin_dash.html" %}
-{% block title %} Add Question to Quiz {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Add question{% endblock %}
 {% block content %}
-<h2>Add Question to Quiz: {{ quiz.title }}</h2>
-
-
- <div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">Quiz Details</h5>
-        <p><strong>Title:</strong> {{ quiz.title }}</p>
-        <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
-        <p><strong>Time Duration:</strong> {{ quiz.time_duration }} minutes</p>
-        <p><strong>Remarks:</strong> {{ quiz.remarks or "None" }}</p>
-    </div>
-</div>
-
-
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Add a New Question</h5>
-        <form method="POST" action="/add_question_to_quiz/{{ quiz.id }}">
+<div class="narrow">
+    <h1>Add a question to {{ quiz.title }}</h1>
+    <div class="card"><div class="card-body">
+        <form method="POST">
+            {{ ui.csrf() }}
+            {{ ui.textarea("question_statement", "Question") }}
+            {% for letter in "ABCD" %}{{ ui.field("option%d"|format(loop.index), "Option " + letter) }}{% endfor %}
             <div class="mb-3">
-                <label for="question_statement" class="form-label">Question Statement</label>
-                <textarea class="form-control" id="question_statement" name="question_statement" rows="3" required></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="option1" class="form-label">Option A</label>
-                <input type="text" class="form-control" id="option1" name="option1" required>
-            </div>
-            <div class="mb-3">
-                <label for="option2" class="form-label">Option B</label>
-                <input type="text" class="form-control" id="option2" name="option2" required>
-            </div>
-            <div class="mb-3">
-                <label for="option3" class="form-label">Option C</label>
-                <input type="text" class="form-control" id="option3" name="option3" required>
-            </div>
-            <div class="mb-3">
-                <label for="option4" class="form-label">Option D</label>
-                <input type="text" class="form-control" id="option4" name="option4" required>
-            </div>
-            <div class="mb-3">
-                <label for="correct_option" class="form-label">Correct Option</label>
-                <select class="form-select" id="correct_option" name="correct_option" required>
-                    <option value="1">Option A</option>
-                    <option value="2">Option B</option>
-                    <option value="3">Option C</option>
-                    <option value="4">Option D</option>
+                <label for="correct_option" class="form-label">Correct option</label>
+                <select class="form-select" id="correct_option" name="correct_option">
+                    {% for letter in "ABCD" %}<option value="{{ loop.index }}">Option {{ letter }}</option>{% endfor %}
                 </select>
             </div>
-            <button type="submit" class="btn btn-success">Add Question</button>
+            <button type="submit" class="btn btn-primary">Add question</button>
+            <a href="/edit_quiz/{{ quiz.id }}" class="btn btn-link">Cancel</a>
         </form>
-    </div>
+    </div></div>
 </div>
-
-<a href="/edit_quiz/{{ quiz.id }}" class="btn btn-secondary mt-3">Back to Edit Quiz</a>
 {% endblock %}

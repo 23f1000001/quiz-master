@@ -1,55 +1,26 @@
 {% extends "base.html" %}
-{% block title %} Attempt Quiz: {{ quiz.title }} {% endblock %}
+{% import "macros.html" as ui with context %}
+{% block title %}{{ quiz.title }}{% endblock %}
 {% block content %}
-<h2 class="mb-4">Attempt Quiz: {{ quiz.title }}</h2>
-
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">Quiz Details</h5>
-        <p><strong>Title:</strong> {{ quiz.title }}</p>
-        <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
-        <p><strong>Time Duration:</strong> {{ quiz.time_duration }} minutes</p>
-        <p><strong>Remarks:</strong> {{ quiz.remarks or "None" }}</p>
-    </div>
+<div class="quiz-bar">
+    <div><h1>{{ quiz.title }}</h1><span class="text-muted">{{ quiz.questions|length }} questions</span></div>
+    <div id="timer" role="timer" data-seconds="{{ quiz.time_duration * 60 }}">{{ quiz.time_duration }}:00</div>
 </div>
-
-
-<form method="POST">
-    <div class="card mb-4">
-        <div class="card-body">
-            <h5 class="card-title">Questions</h5>
-            {% for question in questions %}
-            <div class="mb-4">
-                <h6>{{ loop.index }}. {{ question.question_statement }}</h6>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="question_{{ question.id }}_1" value="1">
-                    <label class="form-check-label" for="question_{{ question.id }}_1">
-                        {{ question.option1 }}
-                    </label>
-                </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="question_{{ question.id }}_2" value="2">
-                    <label class="form-check-label" for="question_{{ question.id }}_2">
-                        {{ question.option2 }}
-                    </label>
-                </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="question_{{ question.id }}_3" value="3">
-                    <label class="form-check-label" for="question_{{ question.id }}_3">
-                        {{ question.option3 }}
-                    </label>
-                </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="question_{{ question.id }}_4" value="4">
-                    <label class="form-check-label" for="question_{{ question.id }}_4">
-                        {{ question.option4 }}
-                    </label>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-    <button type="submit" class="btn btn-success">Submit Quiz</button>
+{% if quiz.remarks %}<p>{{ quiz.remarks }}</p>{% endif %}
+<form method="POST" id="quiz-form">
+    {{ ui.csrf() }}
+    {% for question in quiz.questions %}
+    <fieldset class="card mb-3"><div class="card-body">
+        <legend>{{ loop.index }}. {{ question.question_statement }}</legend>
+        {% for option in question.options %}
+        <label class="option">
+            <input class="form-check-input" type="radio" name="question_{{ question.id }}" value="{{ loop.index }}">
+            {{ option }}
+        </label>
+        {% endfor %}
+    </div></fieldset>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary btn-lg">Submit quiz</button>
 </form>
 {% endblock %}
+{% block scripts %}<script src="/static/timer.js"></script>{% endblock %}

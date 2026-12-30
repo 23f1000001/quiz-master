@@ -1,0 +1,45 @@
+{# Every form that changes data carries this hidden token. #}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro field(name, label, value="", type="text", required=true, extra="") %}
+<div class="mb-3">
+    <label for="{{ name }}" class="form-label">{{ label }}</label>
+    <input type="{{ type }}" class="form-control" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ "required" if required }} {{ extra|safe }}>
+</div>
+{% endmacro %}
+
+{% macro textarea(name, label, value="", required=true) %}
+<div class="mb-3">
+    <label for="{{ name }}" class="form-label">{{ label }}</label>
+    <textarea class="form-control" id="{{ name }}" name="{{ name }}" rows="3" {{ "required" if required }}>{{ value }}</textarea>
+</div>
+{% endmacro %}
+
+{% macro delete_button(url, warning) %}
+<form method="POST" action="{{ url }}" class="d-inline" onsubmit="return confirm('{{ warning }}')">
+    {{ csrf() }}
+    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+</form>
+{% endmacro %}
+
+{% macro quiz_fields(quiz=none) %}
+{{ field("title", "Title", quiz.title if quiz else "") }}
+<div class="row">
+    <div class="col-md-6">{{ field("date_of_quiz", "Date", quiz.date_of_quiz if quiz else "", "date") }}</div>
+    <div class="col-md-6">{{ field("time_duration", "Duration (minutes)", quiz.time_duration if quiz else "", "number", extra='min="1" max="600"') }}</div>
+</div>
+{{ textarea("remarks", "Remarks (optional)", quiz.remarks or "" if quiz else "", required=false) }}
+{% endmacro %}
+
+{% macro stat_cards(stats) %}
+<div class="row g-3 mb-4">
+    {% for label, value in stats.items() %}
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">{{ label }}</div>
+            <div class="stat">{{ value }}</div>
+        </div></div>
+    </div>
+    {% endfor %}
+</div>
+{% endmacro %}

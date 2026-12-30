@@ -1,88 +1,45 @@
-{% extends "admin_dash.html" %}
-{% block title %} Edit Quiz {% endblock %}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+{% block title %}Edit quiz{% endblock %}
 {% block content %}
-<h2>Edit Quiz: {{ quiz.title }}</h2>
-
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">Quiz Details</h5>
-        <p><strong>Title:</strong> {{ quiz.title }}</p>
-        <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
-        <p><strong>Time Duration:</strong> {{ quiz.time_duration }} minutes</p>
-        <p><strong>Remarks:</strong> {{ quiz.remarks or "None" }}</p>
+<h1>{{ quiz.title }}</h1>
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card"><div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+                <h2>Questions</h2>
+                <a href="/add_question_to_quiz/{{ quiz.id }}" class="btn btn-primary btn-sm">Add question</a>
+            </div>
+            {% for question in quiz.questions %}
+            <div class="question">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ loop.index }}. {{ question.question_statement }}</strong>
+                    {{ ui.delete_button("/delete_question/%d"|format(question.id), "Delete this question?") }}
+                </div>
+                <ol type="A">
+                    {% for option in question.options %}
+                    <li {% if loop.index == question.correct_option %}class="correct"{% endif %}>{{ option }}{% if loop.index == question.correct_option %} (correct){% endif %}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+            {% else %}<p>No questions yet.</p>
+            {% endfor %}
+        </div></div>
     </div>
-</div>
-
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">Chapters Included</h5>
-        {% if quiz.chapters %}
-            <ul>
-                {% for chapter in quiz.chapters %}
-                <li>{{ chapter.name }}</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No chapters added to this quiz yet.</p>
-        {% endif %}
-        <a href="/add_chapters_to_quiz/{{ quiz.id }}" class="btn btn-primary">Add Chapters</a>
-    </div>
-</div>
-
-
-<div class="card mb-4">
-    <div class="card-body">
-        <h5 class="card-title">Questions</h5>
-        {% if quiz.questions %}
-            <ul>
-                {% for question in quiz.questions %}
-                <li>
-                    <strong>{{ question.question_statement }}</strong>
-                    <ul>
-                        <li>A: {{ question.option1 }}</li>
-                        <li>B: {{ question.option2 }}</li>
-                        <li>C: {{ question.option3 }}</li>
-                        <li>D: {{ question.option4 }}</li>
-                    </ul>
-                    <p><strong>Correct Answer:</strong> Option {{ question.correct_option }}</p>
-                    <form method="POST" action="/delete_question/{{ question.id }}" style="display:inline;">
-                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                    </form>
-                </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No questions added to this quiz yet.</p>
-        {% endif %}
-        <a href="/add_question_to_quiz/{{ quiz.id }}" class="btn btn-primary">Add Question</a>
-    </div>
-</div>
-
-
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Edit Quiz Details</h5>
-        <form method="POST" action="/edit_quiz/{{ quiz.id }}">
-            <div class="mb-3">
-                <label for="title" class="form-label">Title</label>
-                <input type="text" class="form-control" id="title" name="title" value="{{ quiz.title }}" required>
-            </div>
-            <div class="mb-3">
-                <label for="date_of_quiz" class="form-label">Date</label>
-                <input type="date" class="form-control" id="date_of_quiz" name="date_of_quiz" value="{{ quiz.date_of_quiz }}" required>
-            </div>
-            <div class="mb-3">
-                <label for="time_duration" class="form-label">Time Duration (in minutes)</label>
-                <input type="number" class="form-control" id="time_duration" name="time_duration" value="{{ quiz.time_duration }}" required>
-            </div>
-            <div class="mb-3">
-                <label for="remarks" class="form-label">Remarks</label>
-                <textarea class="form-control" id="remarks" name="remarks">{{ quiz.remarks }}</textarea>
-            </div>
-            <button type="submit" class="btn btn-success">Save Changes</button>
-        </form>
+    <div class="col-lg-5">
+        <div class="card mb-3"><div class="card-body">
+            <h2>Details</h2>
+            <form method="POST">
+                {{ ui.csrf() }}
+                {{ ui.quiz_fields(quiz) }}
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </form>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <h2>Chapters</h2>
+            <p>{{ quiz.chapters|map(attribute="name")|join(", ") or "None yet." }}</p>
+            <a href="/add_chapters_to_quiz/{{ quiz.id }}" class="btn btn-outline-primary btn-sm">Choose chapters</a>
+        </div></div>
     </div>
 </div>
 {% endblock %}
