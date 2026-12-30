@@ -14,7 +14,7 @@ automatic grading and a full review of every attempt.
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
 
-[**Features**](#features) · [**Architecture**](#architecture) · [**Quick start**](#quick-start) · [**Security**](#security) · [**Tests**](#tests)
+[**Features**](#features) · [**Architecture**](#architecture) · [**Quick start**](#quick-start) · [**Security**](#security) · [**Tests**](#tests) · [**Design document**](docs/DESIGN.md)
 
 <br />
 
