@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %} Select Subject for Quiz {% endblock %}
+{% block content %}
+<h2 class="mb-4">Select a Subject to Create a New Quiz</h2>
+<div class="row">
+    {% for subject in subjects %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ subject.name }}</h5>
+                <p class="card-text">{{ subject.description }}</p>
+                <a href="/new_quiz/{{ subject.id }}" class="btn btn-primary">Select</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,144 @@
+
+*{
+    margin: 0px;
+}
+
+/* #main,#canvas{
+
+    border: 2px solid black;
+} */
+
+#canvas{
+    width:60%;
+    margin: auto;
+    height: 1200px;
+    margin-bottom:40px;
+  
+}
+
+#template-portal{
+    width:1250px;
+    margin: auto;
+   
+    height: 1000px;
+    margin-bottom:40px;
+    padding:10px;
+  
+}
+
+#form-body{
+    width:400px;
+    height:auto;
+    margin: auto;
+    border: 1px solid grey;
+    margin-top:50px;
+    border-radius:5px;
+    padding:15px;
+}
+#registration-form-body{
+    width:400px;
+    height:620px;
+    margin: auto;
+    border: 1px solid grey;
+    margin-top:50px;
+    border-radius:5px;
+    padding:15px;
+}
+
+#quiz-view-body{
+    width:400px;
+    height:600px;
+    margin: auto;
+    border: 1px solid grey;
+    margin-top:50px;
+    border-radius:5px;
+    padding:15px;
+}
+
+
+#new-subject-form-body{
+    width:400px;
+    height:400px;
+    margin: auto;
+    border: 1px solid grey;
+    margin-top:50px;
+    margin-bottom:40px;
+    border-radius:5px;
+    padding:15px;
+}
+
+#new-quiz-form-body{
+    width:400px;
+    height:420px;
+    margin: auto;
+    border: 1px solid grey;
+    margin-top:50px;
+    margin-bottom:40px;
+    border-radius:5px;
+    padding:15px;
+}
+
+#new-question-form-body{
+    width:600px;
+    height:1000px;
+    margin: auto;
+    border: 1px solid grey;
+    margin-top:50px;
+    border-radius:5px;
+    padding:15px;
+}
+
+#sub-question-body{
+    width:500px;
+    height:490px;
+    margin: auto;
+    border: 1px solid grey;
+    margin-top:40px;
+    margin-bottom: 40px;
+    border-radius:5px;
+    padding:15px;
+}
+
+#dash-subject-container{
+    width:570px;
+    height:auto;
+    margin: auto;
+    border: 1px solid black;
+    border-radius: 1%;
+    margin-top:40px;
+    margin-bottom: 40px;
+    border-radius:5px;
+    padding:15px;
+}
+#user-upcoming-quiz-container{
+    width:570px;
+    height:auto;
+    margin: auto;
+    border: 1px solid black;
+    border-radius: 1%;
+    margin-top:40px;
+    margin-bottom: 40px;
+    border-radius:5px;
+    padding:15px;
+}
+
+#subject-container-column{
+
+    height: auto;
+    width: auto;
+    margin: auto;
+    margin-top: 20px;
+  
+}
+
+#quiz-start{
+    height: auto;
+    width: auto;
+    margin: auto;
+}
+
+#quiz-question{
+    height: auto;
+    width: auto;
+    margin: auto;
+}

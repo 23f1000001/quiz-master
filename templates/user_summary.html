@@ -1,0 +1,12 @@
+{% extends "user_dash.html" %}
+{% block title %} Summary {% endblock %}
+{% block content %}
+<h2 class="mb-4">Summary</h2>
+<div class="card">
+    <div class="card-body">
+        <p><strong>Total Quizzes Available:</strong> {{ total_quizzes }}</p>
+        <p><strong>Quizzes Attempted:</strong> {{ attempted_quizzes }}</p>
+        <p><strong>Total Score:</strong> {{ total_score }}</p>
+    </div>
+</div>
+{% endblock %}

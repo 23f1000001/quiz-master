@@ -1,0 +1,15 @@
+{% extends "admin_dash.html" %}
+{% block title %} Admin Dashboard {% endblock %}
+{% block content %}
+    <h1>Add Chapters to Quiz: {{ quiz.title }}</h1>
+    <form method="POST">
+        {% for chapter in chapters %}
+        <input type="checkbox" id="chapter_{{ chapter.id }}" name="chapters" value="{{ chapter.id }}"
+            {% if chapter in chapters %}checked{% endif %}>
+        <label for="chapter_{{ chapter.id }}">{{ chapter.name }}</label>
+        <br>
+        {% endfor %}
+        <button type="submit">Save</button>
+    </form>
+    <a href="/quiz_management">Back to Quiz Management</a>
+    {% endblock %}

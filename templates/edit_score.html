@@ -1,0 +1,13 @@
+{% extends "admin_dash.html" %}
+{% block title %} Edit Score {% endblock %}
+{% block content %}
+<h2 class="mb-4">Edit Score</h2>
+<form method="POST" action="/edit_score/{{ score.id }}">
+    <div class="mb-3">
+        <label for="total_score" class="form-label">Total Score</label>
+        <input type="number" class="form-control" id="total_score" name="total_score" value="{{ score.total_score }}" required>
+    </div>
+    <button type="submit" class="btn btn-success">Save Changes</button>
+</form>
+<a href="/quiz_scores/{{ score.quiz_id }}" class="btn btn-secondary mt-3">Back to Scores</a>
+{% endblock %}

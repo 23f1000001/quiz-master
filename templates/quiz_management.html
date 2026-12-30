@@ -1,0 +1,37 @@
+{% extends "admin_dash.html" %}
+{% block title %} Quiz Management {% endblock %}
+{% block content %}
+<h2>Quiz Management</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Quiz Title</th>
+            <th>Date</th>
+            <th>Time Duration</th>
+            <th>Total Questions</th>
+            <th>Total Chapters</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for quiz_data in quiz_data %}
+        <tr>
+            <td>{{ quiz_data.quiz.title }}</td>
+            <td>{{ quiz_data.quiz.date_of_quiz }}</td>
+            <td>{{ quiz_data.quiz.time_duration }} minutes</td>
+            <td>{{ quiz_data.total_questions }}</td>
+            <td>{{quiz_data.total_chapters }}</td>
+            <td>
+                <a href="/edit_quiz/{{ quiz_data.quiz.id }}" class="btn btn-primary btn-sm">Edit Quiz</a>
+                <a href="/add_chapters_to_quiz/{{ quiz_data.quiz.id }}" class="btn btn-secondary btn-sm">Add Chapters</a>
+                <form method="POST" action="/delete_quiz/{{ quiz_data.quiz.id }}" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+                <a href="/attempt_quiz/{{ quiz_data.quiz.id }}" class="btn btn-success btn-sm">Attempt</a> <!-- Green button -->
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="/select_subject_for_quiz" class="btn btn-primary">Create New Quiz</a>
+{% endblock %}

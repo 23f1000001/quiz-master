@@ -1,0 +1,148 @@
+{% extends "user_dash.html" %}
+{% block title %} Quizzes {% endblock %}
+{% block content %}
+<h2 class="mb-4">Quizzes</h2>
+
+<!-- Upcoming Quizzes -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Upcoming Quizzes</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Quiz Title</th>
+                    <th>Date</th>
+                    <th>Time Duration</th>
+                    <th>Remarks</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in upcoming_quizzes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ quiz.title }}</td>
+                    <td>{{ quiz.date_of_quiz }}</td>
+                    <td>{{ quiz.time_duration }} minutes</td>
+                    <td>{{ quiz.remarks or "None" }}</td>
+                    <td>
+                        <a href="/view_quiz_details/{{ quiz.id }}" class="btn btn-info btn-sm">View Details</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Today's Quizzes</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Quiz Title</th>
+                    <th>Time Duration</th>
+                    <th>Remarks</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in todays_quizzes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ quiz.title }}</td>
+                    <td>{{ quiz.time_duration }} minutes</td>
+                    <td>{{ quiz.remarks or "None" }}</td>
+                    <td>
+                        {% if quiz.id in attempted_quiz_ids %}
+                        <span class="badge bg-success">Attempted</span>
+                        {% else %}
+                        <span class="badge bg-warning">Not Attempted</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="/view_quiz_details/{{ quiz.id }}" class="btn btn-info btn-sm">View Details</a>
+                        <a href="/attempt_quiz/{{ quiz.id }}" class="btn btn-primary btn-sm">Attempt</a>
+                        {% if quiz.id in attempted_quiz_ids %}
+                        <a href="/performance_details/{{ quiz.id }}" class="btn btn-secondary btn-sm">View Performance</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Past Quizzes (Not Attempted)</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Quiz Title</th>
+                    <th>Date</th>
+                    <th>Time Duration</th>
+                    <th>Remarks</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in not_attempted_past_quizzes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ quiz.title }}</td>
+                    <td>{{ quiz.date_of_quiz }}</td>
+                    <td>{{ quiz.time_duration }} minutes</td>
+                    <td>{{ quiz.remarks or "None" }}</td>
+                    <td>
+                        <span class="badge bg-danger">Not Attempted</span>
+                    </td>
+                    <td>
+                        <a href="/view_quiz_details/{{ quiz.id }}" class="btn btn-info btn-sm">View Details</a>
+                        <a href="/attempt_quiz/{{ quiz.id }}" class="btn btn-primary btn-sm">Attempt</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Past Quizzes (Attempted)</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Quiz Title</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz in attempted_past_quizzes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ quiz.title }}</td>
+                    <td>{{ quiz.date_of_quiz }}</td>
+                    <td>
+                        <a href="/view_quiz_details/{{ quiz.id }}" class="btn btn-info btn-sm">View Details</a>
+                        <a href="/attempt_quiz/{{ quiz.id }}" class="btn btn-primary btn-sm">Re-Attempt</a>
+                        <a href="/performance_details/{{ quiz.id }}" class="btn btn-secondary btn-sm">View Attempts</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

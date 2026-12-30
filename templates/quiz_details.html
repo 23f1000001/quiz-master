@@ -1,0 +1,35 @@
+{% extends "user_dash.html" %}
+{% block title %} Quiz Details {% endblock %}
+{% block content %}
+<h2 class="mb-4">Quiz Details</h2>
+
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p><strong>Title:</strong> {{ quiz.title }}</p>
+        <p><strong>Date:</strong> {{ quiz.date_of_quiz }}</p>
+        <p><strong>Time Duration:</strong> {{ quiz.time_duration }} minutes</p>
+        <p><strong>Remarks:</strong> {{ quiz.remarks or "None" }}</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Associated Chapters</h5>
+        {% if quiz.chapters %}
+        <ul>
+            {% for chapter in quiz.chapters %}
+            <li>
+                <strong>{{ chapter.name }}</strong> ({{ chapter.subject.name }})
+                <p>{{ chapter.description }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No chapters associated with this quiz.</p>
+        {% endif %}
+    </div>
+</div>
+
+<a href="/upcoming_quizzes" class="btn btn-secondary mt-3">Back to Quizzes</a>
+{% endblock %}

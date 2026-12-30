@@ -1,0 +1,38 @@
+{% extends "user_dash.html" %}
+{% block title %} User Scores {% endblock %}
+{% block content %}
+<h2 class="mb-4">Your Quiz Scores</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Quiz Scores Overview</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Quiz Title</th>
+                    <th>Date</th>
+                    <th>Total Attempts</th>
+                    <th>Best Score</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quiz_id, data in quiz_scores.items() %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ data.quiz.title }}</td>
+                    <td>{{ data.quiz.date_of_quiz }}</td>
+                    <td>{{ data.attempts|length }}</td>
+                    <td>{{ data.attempts|map(attribute='total_score')|max }}</td>
+                    <td>
+                        <a href="/view_quiz_details/{{ data.quiz.id }}" class="btn btn-info btn-sm">View Details</a>
+                        <a href="/performance_details/{{ data.quiz.id }}" class="btn btn-secondary btn-sm">View Attempts</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
